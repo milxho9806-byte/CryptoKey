@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+
+# Bóveda local con datos del usuario: no subir a GitHub
+boveda.json
+
+.vscode/
+.idea/

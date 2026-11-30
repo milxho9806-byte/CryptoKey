@@ -1,0 +1,38 @@
+"""reglas.py - Lógica y conjuntos
+Valida la contraseña con operaciones entre conjuntos y una conjunción lógica (AND).
+"""
+
+MINUS = "abcdefghijklmnopqrstuvwxyz"
+MAYUS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+DIGITOS = "0123456789"
+SIMBOLOS = "!@#$%&*()-_=+[]{}.,;:?"
+ALFABETO = MINUS + MAYUS + DIGITOS + SIMBOLOS   # 84 caracteres válidos
+
+
+def caracteres_validos(texto):
+    # Conjuntos: el texto es válido si su conjunto de caracteres
+    # es subconjunto del alfabeto permitido
+    return set(texto) <= set(ALFABETO)
+
+
+def analizar(clave):
+    c = set(clave)
+    resultado = {}
+    resultado["largo"] = len(clave) >= 8
+    resultado["minus"] = len(c & set(MINUS)) > 0       # intersección no vacía
+    resultado["mayus"] = len(c & set(MAYUS)) > 0
+    resultado["digito"] = len(c & set(DIGITOS)) > 0
+    resultado["simbolo"] = len(c & set(SIMBOLOS)) > 0
+    # Lógica: conjunción (AND) de todas las condiciones
+    resultado["cumple"] = (resultado["largo"] and resultado["minus"]
+                           and resultado["mayus"] and resultado["digito"]
+                           and resultado["simbolo"])
+    return resultado
+
+
+def faltantes(clave):
+    a = analizar(clave)
+    texto = {"largo": "al menos 8 caracteres", "minus": "una minúscula",
+             "mayus": "una mayúscula", "digito": "un número",
+             "simbolo": "un símbolo"}
+    return [texto[k] for k in texto if not a[k]]
