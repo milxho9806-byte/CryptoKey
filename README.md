@@ -69,6 +69,20 @@ https://milxho9806-byte.github.io/CryptoKey/
 El programa completo, con bóveda cifrada e interfaz Tkinter, se ejecuta con
 `python interfaz.py`.
 
+## Interfaz
+
+Tema oscuro con acento verde azulado (el mismo de la página web). Al iniciar
+sesión se ve solo la tabla de cuentas y la búsqueda; el formulario se abre con
+**+ Agregar cuenta**. Cada fila permite copiar el usuario o la clave (el doble
+clic copia la clave), ver la clave unos segundos, editar y eliminar. Los avisos
+salen en una barra inferior que se apaga sola; las ventanas emergentes quedan
+para eliminar, clave débil y clave repetida. Enter confirma y Escape cancela.
+
+El interruptor **Detalles técnicos** (apagado por defecto) muestra los datos de
+matemática discreta: combinaciones, probabilidad, binario, el texto de
+inclusión–exclusión al generar y el estado de la máquina de estados en el login.
+Se enciende solo en la presentación.
+
 ## Pruebas automáticas
 
 ```bash
