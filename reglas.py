@@ -2,11 +2,21 @@
 Valida la contraseña con operaciones entre conjuntos y una conjunción lógica (AND).
 """
 
-MINUS = "abcdefghijklmnopqrstuvwxyz"
-MAYUS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-DIGITOS = "0123456789"
-SIMBOLOS = "!@#$%&*()-_=+[]{}.,;:?"
-ALFABETO = MINUS + MAYUS + DIGITOS + SIMBOLOS   # 84 caracteres válidos
+import unicodedata
+
+# Alfabeto ampliado: incluye ñ, vocales con tilde, diéresis, el espacio y más
+# símbolos, para poder guardar contraseñas reales de otros sitios.
+MINUS = "abcdefghijklmnopqrstuvwxyzñáéíóúü"            # 33
+MAYUS = "ABCDEFGHIJKLMNOPQRSTUVWXYZÑÁÉÍÓÚÜ"            # 33
+DIGITOS = "0123456789"                                 # 10
+SIMBOLOS = "!@#$%&*()-_=+[]{}.,;:?/\\'\"^~<>|` "         # 33 (incluye el espacio)
+CLASES = (MINUS, MAYUS, DIGITOS, SIMBOLOS)
+ALFABETO = MINUS + MAYUS + DIGITOS + SIMBOLOS          # 109 caracteres válidos
+
+
+def normalizar(texto):
+    # Une letra + tilde en un solo carácter (así "á" siempre es el mismo símbolo)
+    return unicodedata.normalize("NFC", texto)
 
 
 def caracteres_validos(texto):

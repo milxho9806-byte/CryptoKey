@@ -143,7 +143,7 @@
   <!-- 2. Cifrado -->
   <section class="panel" id="p2">
     <h2>Cifrado con aritmética modular</h2>
-    <p class="tema">cifrado.py — estructuras algebraicas: (ℤ₈₄, +) es un grupo; cifrar suma módulo 84 y descifrar resta módulo 84</p>
+    <p class="tema">cifrado.py — estructuras algebraicas: (ℤ₁₀₉, +) es un grupo; cifrar suma módulo 109 y descifrar resta módulo 109</p>
     <div class="row">
       <div class="grow"><label for="c-texto">Texto a cifrar</label>
         <input id="c-texto" type="text" value="MiClave#2026" spellcheck="false"></div>
@@ -155,9 +155,9 @@
       <div class="box"><strong>Cifrado:</strong> <span id="c-cif"></span></div>
       <div class="box"><strong>Descifrado:</strong> <span id="c-des"></span></div>
       <div class="tablewrap"><table>
-        <thead><tr><th>Texto</th><th>Pos. texto</th><th>Clave</th><th>Pos. clave</th><th>(suma) mod 84</th><th>Cifrado</th></tr></thead>
+        <thead><tr><th>Texto</th><th>Pos. texto</th><th>Clave</th><th>Pos. clave</th><th>(suma) mod 109</th><th>Cifrado</th></tr></thead>
         <tbody id="c-tab"></tbody></table></div>
-      <p class="small">Se muestran los primeros 8 caracteres. El alfabeto tiene 84 caracteres (minúsculas, mayúsculas, dígitos y 22 símbolos).</p>
+      <p class="small">Se muestran los primeros 8 caracteres. El alfabeto tiene 109 caracteres (33 minúsculas, 33 mayúsculas, 10 dígitos y 33 símbolos, incluido el espacio).</p>
     </div>
   </section>
 
@@ -216,7 +216,7 @@
         <tr><td class="mono">fortaleza.py</td><td>Combinaciones (n^L), probabilidad de adivinar y tiempo de fuerza bruta</td><td>Conteo, probabilidades</td></tr>
         <tr><td class="mono">login_mef.py</td><td>Estados INICIO, FALLO_1, FALLO_2, BLOQUEADO y ACCESO</td><td>Máquina de estados</td></tr>
         <tr><td class="mono">codificacion.py</td><td>Conversión a binario y hash de 32 bits</td><td>Codificación, funciones</td></tr>
-        <tr><td class="mono">cifrado.py</td><td>Suma y resta módulo 84 (más RSA demostrativo)</td><td>Estructuras algebraicas</td></tr>
+        <tr><td class="mono">cifrado.py</td><td>Suma y resta módulo 109 (más RSA demostrativo)</td><td>Estructuras algebraicas</td></tr>
         <tr><td class="mono">red_neuronal.py</td><td>Perceptrón con activación escalón</td><td>Redes neuronales, funciones</td></tr>
         <tr><td class="mono">almacen.py · interfaz.py</td><td>Persistencia en JSON e interfaz Tkinter (solo en la versión de escritorio)</td><td>Apoyo, integración</td></tr>
       </tbody></table></div>
@@ -228,11 +228,11 @@
 
 <script>
 /* ============ Lógica (equivalente a los módulos Python) ============ */
-const MINUS = "abcdefghijklmnopqrstuvwxyz";
-const MAYUS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const MINUS = "abcdefghijklmnopqrstuvwxyzñáéíóúü";
+const MAYUS = "ABCDEFGHIJKLMNOPQRSTUVWXYZÑÁÉÍÓÚÜ";
 const DIGITOS = "0123456789";
-const SIMBOLOS = "!@#$%&*()-_=+[]{}.,;:?";
-const ALFABETO = MINUS + MAYUS + DIGITOS + SIMBOLOS;   // 84 caracteres
+const SIMBOLOS = "!@#$%&*()-_=+[]{}.,;:?/\\'\"^~<>|` ";   // incluye el espacio
+const ALFABETO = MINUS + MAYUS + DIGITOS + SIMBOLOS;   // 109 caracteres
 const chars = s => Array.from(s);
 
 // reglas.py -------------------------------------------------------
@@ -446,7 +446,7 @@ if (typeof document !== "undefined") {
     out.hidden = true;
     if (t === "" || k === "") { msg.textContent = "Escribe un texto y una clave maestra."; return; }
     if (!caracteresValidos(t) || !caracteresValidos(k)) {
-      msg.textContent = "Usa solo letras sin tilde ni ñ, números y estos símbolos: " + SIMBOLOS;
+      msg.textContent = "Usa solo letras (con ñ y tildes), números y estos símbolos: " + SIMBOLOS;
       return;
     }
     msg.textContent = "";
@@ -459,7 +459,7 @@ if (typeof document !== "undefined") {
     for (let i = 0; i < Math.min(8, ct.length); i++) {
       const pt = ALFABETO.indexOf(ct[i]), pk = ALFABETO.indexOf(ck[i % ck.length]);
       const tr = document.createElement("tr");
-      [ct[i], pt, ck[i % ck.length], pk, pt + " + " + pk + " = " + (pt + pk) + " → " + ((pt + pk) % 84), cc[i]]
+      [ct[i], pt, ck[i % ck.length], pk, pt + " + " + pk + " = " + (pt + pk) + " → " + ((pt + pk) % ALFABETO.length), cc[i]]
         .forEach(x => { const td = document.createElement("td"); td.className = "mono"; td.textContent = x; tr.appendChild(td); });
       tb.appendChild(tr);
     }
